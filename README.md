@@ -1,6 +1,6 @@
 # MaquetaHamburgueseria
 
-Maqueta web de Ember & Bun: portada animada, carta y reserva de mesa.
+Maqueta web de Lumbre & Miga: portada animada, carta y reserva de mesa.
 
 ## Abrirla
 

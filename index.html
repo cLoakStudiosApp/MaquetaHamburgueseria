@@ -3,9 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ember &amp; Bun — Hamburguesas smash al momento</title>
+<title>Lumbre &amp; Miga — Hamburguesas smash al momento</title>
 <meta name="description" content="Hamburguesas smash hechas al momento. Consulta la carta y reserva tu mesa.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2 0 16 16'%3E%3Cpath fill='%23E3B23C' d='M6 0c1 3 5 5 5 9.5A5 5 0 0 1 1 9.5C1 7 3 6 3 3.5 4.5 5 4.8 6 5 7 6 5 6.5 3 6 0z'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="assets/img/still.webp" fetchpriority="high">
+<noscript><style>#carga{display:none}.reveal{opacity:1 !important}</style></noscript>
 <style>
 @font-face{font-family:Castoro;font-weight:400;font-style:normal;font-display:block;src:url(assets/fonts/castoro.woff2) format('woff2')}
 @font-face{font-family:Castoro;font-weight:400;font-style:italic;font-display:block;src:url(assets/fonts/castoro-italic.woff2) format('woff2')}
@@ -25,10 +27,7 @@ a{color:inherit;text-decoration:none}
 /* nav */
 #nav{position:fixed;inset:0 0 auto 0;height:calc(76 * var(--u));z-index:20;display:flex;align-items:center;padding:0 calc(28 * var(--u));pointer-events:none}
 #nav>*{pointer-events:auto}
-.mark{font-weight:400;font-size:calc(25 * var(--u));letter-spacing:.01em;white-space:nowrap}
-.logo{position:absolute;left:50%;top:calc(44 * var(--u));transform:translate(-50%,-50%);font-weight:400;-webkit-text-stroke:.2px currentColor;font-size:calc(42.5 * var(--u));letter-spacing:.02em;white-space:nowrap;line-height:1}
-.mark,.logo{position:relative}
-.logo{position:absolute}
+.mark{position:relative;font-weight:400;line-height:1;font-size:max(22px,calc(34 * var(--u)));letter-spacing:.01em;white-space:nowrap}
 .fl{position:absolute;width:.32em;height:.42em;top:-.36em;color:var(--mus)}
 .pill{display:inline-flex;align-items:center;justify-content:center;border:1.5px solid var(--mus);color:var(--mus);border-radius:999px;font-family:Jost,sans-serif;font-weight:600;letter-spacing:.14em;white-space:nowrap}
 /* story */
@@ -74,9 +73,7 @@ a{color:inherit;text-decoration:none}
 .tag b{display:block;width:1.5px;background:var(--ink);margin-top:calc(8 * var(--u))}
 /* phones / narrow portrait */
 @media (max-width:820px){
-  .mark{display:none}
   #nav{height:64px;padding:0 18px}
-  .logo{top:32px;left:47%;font-size:clamp(19px,5.2vw,26px)}
   .h,#s1a .h,#s1b .h,#s2t .h,#s3t .h{font-size:clamp(29px,6.4vw,50px);line-height:1.06;letter-spacing:0}
   .eb{font-size:11px}
   .p{font-size:clamp(15px,2.3vw,19px);line-height:1.4}
@@ -210,6 +207,13 @@ legend{font-size:clamp(23px,1.9vw,31px);font-style:italic;margin-bottom:18px;pad
 #ok .btn{margin-top:28px}
 .in{animation:in .6s cubic-bezier(.2,.7,.2,1) both}
 @keyframes in{from{opacity:0;transform:translateY(16px)}}
+/* pantalla de carga */
+#carga{position:fixed;inset:0;z-index:40;background:var(--bg);overflow:hidden}
+#carga img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;visibility:hidden;will-change:transform;mask-image:linear-gradient(90deg,transparent 18%,#000 34%,#000 65%,transparent 82%),linear-gradient(transparent,#000 4%,#000 90%,transparent);mask-composite:intersect}
+#cbar{position:absolute;left:50%;top:64%;width:min(340px,64vw);transform:translateX(-50%);text-align:center}
+#cbar i{display:block;height:2.5px;background:rgba(246,238,220,.22);overflow:hidden}
+#cbar b{display:block;height:100%;background:var(--mus);transform:scaleX(0);transform-origin:0 50%}
+#cbar span{display:block;margin-top:18px;font-size:34px;line-height:1;font-variant-numeric:lining-nums tabular-nums}
 /* cortina de salsa: tapa la página mientras un botón salta a otra sección */
 #salsa{position:fixed;inset:0;z-index:50;background:var(--mus);color:#17130F;display:grid;place-items:center;visibility:hidden;will-change:transform}
 #salsa svg{position:absolute;left:0;width:100%;height:18vh;fill:var(--mus)}
@@ -223,7 +227,7 @@ footer h2{font:600 15px/1 Jost,sans-serif;color:var(--mus);margin-bottom:12px}
 footer small{grid-column:1/-1;font:400 14px/1.5 Jost,sans-serif;color:rgba(246,238,220,.66)}
 footer a:hover{color:var(--mus)}
 @media (max-width:820px){
-  #nav .logo{left:18px;transform:translate(0,-50%);font-size:clamp(17px,5vw,26px)}
+  .mark{font-size:clamp(16px,4.8vw,28px)}
   #nav .nav-cta{gap:8px}
   #nav .nav-cta .pill{height:36px;padding:0 12px;font-size:10.5px;letter-spacing:.1em}
   .lg{display:none}
@@ -237,13 +241,22 @@ footer a:hover{color:var(--mus)}
   footer{grid-template-columns:1fr 1fr}
   footer .mark2{grid-column:1/-1}
 }
+@media (max-width:359px){
+  #nav{padding:0 12px}
+  .mark{font-size:15px}
+  #nav .nav-cta{gap:6px}
+  #nav .nav-cta .pill{padding:0 9px;letter-spacing:.06em}
+}
 @media (prefers-reduced-motion:reduce){*,*::before{animation:none !important;transition:none !important}}
 </style>
 </head>
 <body>
+<div id="carga">
+  <img id="cimg" src="assets/img/still.webp" alt="">
+  <div id="cbar" role="progressbar" aria-label="Cargando la web" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i><b></b></i><span>0 %</span></div>
+</div>
 <nav id="nav">
-  <a class="mark" href="#story" aria-label="Ember &amp; Bun, inicio">EMBER <span style="position:relative">&amp;<svg class="fl" style="left:.02em" viewBox="0 0 12 16"><path fill="currentColor" d="M6 0c1 3 5 5 5 9.5A5 5 0 0 1 1 9.5C1 7 3 6 3 3.5 4.5 5 4.8 6 5 7 6 5 6.5 3 6 0z"/></svg></span> BUN</a>
-  <a class="logo" href="#story" aria-label="Ember &amp; Bun, inicio">EMB<span style="position:relative">E<svg class="fl" style="left:.12em" viewBox="0 0 12 16"><path fill="currentColor" d="M6 0c1 3 5 5 5 9.5A5 5 0 0 1 1 9.5C1 7 3 6 3 3.5 4.5 5 4.8 6 5 7 6 5 6.5 3 6 0z"/></svg></span>R <span style="position:relative">&amp;<svg class="fl" style="left:.05em" viewBox="0 0 12 16"><path fill="currentColor" d="M6 0c1 3 5 5 5 9.5A5 5 0 0 1 1 9.5C1 7 3 6 3 3.5 4.5 5 4.8 6 5 7 6 5 6.5 3 6 0z"/></svg></span> BUN</a>
+  <a class="mark" href="#story" aria-label="Lumbre &amp; Miga, inicio">LUMBRE &amp; M<span style="position:relative">I<svg class="fl" style="left:.03em" viewBox="0 0 12 16"><path fill="currentColor" d="M6 0c1 3 5 5 5 9.5A5 5 0 0 1 1 9.5C1 7 3 6 3 3.5 4.5 5 4.8 6 5 7 6 5 6.5 3 6 0z"/></svg></span>GA</a>
   <div class="nav-cta"><a class="pill" href="#carta" aria-label="Ver la carta"><span class="lg">VER LA&nbsp;</span>CARTA</a><a class="pill fill" href="#reserva">RESERVAR</a></div>
 </nav>
 
@@ -381,16 +394,16 @@ footer a:hover{color:var(--mus)}
 
 <div id="salsa" aria-hidden="true">
   <svg class="onda" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 120V70C120 20 220 30 330 66S560 118 700 74 960 12 1200 60V120z"/></svg>
-  <p>EMBER &amp; BUN</p>
+  <p>LUMBRE &amp; MIGA</p>
   <svg class="gotas" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 0H1200V34C1172 34 1170 62 1146 62S1120 26 1090 26 1064 96 1034 96 1006 30 968 30 936 52 908 52 880 22 842 22 814 116 780 116 750 36 712 36 684 70 654 70 628 24 588 24 560 88 528 88 500 32 462 32 436 56 408 56 380 20 342 20 314 108 280 108 250 34 214 34 188 66 160 66 134 26 100 26 74 80 46 80 24 40 0 40z"/></svg>
 </div>
 
 <footer>
-  <p class="mark2">EMBER &amp; BUN</p>
+  <p class="mark2">LUMBRE &amp; MIGA</p>
   <div><h2>Dónde</h2><p>Calle de la Brasa, 12<br>28004 Madrid</p></div>
   <div><h2>Horario</h2><p>De martes a domingo<br>13:00 a 16:00<br>20:00 a 23:30</p></div>
   <div><h2>Teléfono</h2><p><a href="tel:+34900000000">900 000 000</a></p></div>
-  <small>© 2026 Ember &amp; Bun</small>
+  <small>© 2026 Lumbre &amp; Miga</small>
 </footer>
 
 <script src="assets/js/lenis.min.js"></script>
@@ -456,7 +469,10 @@ importScripts('${local('assets/js/mp4box.all.min.js')}');
 onmessage = async (e) => {
   const { url, key } = e.data;
   try {
-    const buf = await (await fetch(url, { mode: 'cors' })).arrayBuffer(); buf.fileStart = 0;
+    const resp = await fetch(url); if (!resp.ok) throw new Error('HTTP ' + resp.status);
+    const total = +resp.headers.get('Content-Length') || 0, rd = resp.body.getReader(), trozos = []; let n = 0;
+    for (;;) { const { done, value } = await rd.read(); if (done) break; trozos.push(value); n += value.length; postMessage({ key, baja: total ? Math.min(1, n / total) : 1 - Math.exp(-n / 2e6) }); }
+    const buf = await new Blob(trozos).arrayBuffer(); buf.fileStart = 0; postMessage({ key, baja: 1 });
     const mp4 = MP4Box.createFile(); let track = null; const samples = [];
     mp4.onReady = info => { track = info.videoTracks[0]; mp4.setExtractionOptions(track.id, null, { nbSamples: 100000 }); mp4.start(); };
     mp4.onSamples = (id, u, s) => { for (const x of s) samples.push(x); };
@@ -469,6 +485,7 @@ onmessage = async (e) => {
         jobs.push(oc.convertToBlob({ type: 'image/jpeg', quality: .9 }).then(blob => postMessage({ key, i, blob }))); },
       error: err => postMessage({ key, err: String(err) }) });
     dec.configure({ codec: track.codec, codedWidth: track.video.width, codedHeight: track.video.height, description: desc });
+    postMessage({ key, total: samples.length });
     for (const s of samples) dec.decode(new EncodedVideoChunk({ type: s.is_sync ? 'key' : 'delta', timestamp: s.cts * 1e6 / s.timescale, duration: s.duration * 1e6 / s.timescale, data: s.data }));
     await dec.flush(); await Promise.all(jobs); dec.close();
     postMessage({ key, done: true });
@@ -500,11 +517,16 @@ function lastFrame(key, t) {                     // a held end frame (kept decod
   const c = clips[key]; if (!c.n) return null;
   return bitmap(key, Math.min(c.n - 1, Math.round(t * FPS)));
 }
-function loadClip(key, needed) {
+function loadClip(key, needed, avisa = () => {}) {
   return new Promise(res => {
     const w = new Worker(URL.createObjectURL(new Blob([WORKER_SRC], { type: 'text/javascript' })));
     const c = clips[key];
+    let baja = 0, total = 0, hechos = 0;
+    w.onerror = e => { console.warn('clip', key, e.message); c.done = true; res(); w.terminate(); };
     w.onmessage = e => { const m = e.data;
+      if (m.baja != null) baja = m.baja; if (m.total) total = m.total; if (m.blob) hechos++;
+      avisa(baja * .75 + (total ? hechos / total * .25 : 0));          // 75 % descarga, 25 % preparar los fotogramas
+      if (m.baja != null || m.total) return;
       if (m.blob) { c.f[m.i] = m.blob; c.n = Math.max(c.n, m.i + 1); if (needed && c.f.filter(Boolean).length >= needed) res(); }
       else { if (m.err) console.warn('clip', key, m.err); c.done = true; res(); w.terminate(); } };
     w.postMessage({ url: CLIPS[key], key });
@@ -569,7 +591,7 @@ function clipState(s) {
 
 // ---------- intro (time based on load, like the reel) ----------
 let introStart = -1, introT = 0, introDone = false;
-const INTRO_LEN = 4.2;
+const INTRO_LEN = 4.2, INTRO_INI = 1.76;      // el clip A pasa 1,76 s quieto: se empieza justo antes de la caída (still.webp es ese fotograma)
 
 // ---------- smooth scroll ----------
 const lenis = new Lenis({ duration: 1.35, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true, autoRaf: false });
@@ -595,7 +617,7 @@ function frame(now) {
   // intro: clip A by time; scrolling on skips straight to its last frame (A ends where B starts)
   if (R && R.intro != null && introStart >= 0) { introT = R.intro; introDone = introT >= INTRO_LEN || s > 0; }
   else if (introStart >= 0 && !introDone) {
-    introT = R && R.intro != null ? R.intro : (now - introStart) / 1000;
+    introT = R && R.intro != null ? R.intro : INTRO_INI + (now - introStart) / 1000;
     if (RM || introT >= INTRO_LEN || s > 0) introDone = true;
   }
   let A = null, B = null, m = 0, mask = 0;
@@ -909,6 +931,45 @@ addEventListener('keydown', e => {
   e.preventDefault(); if (!e.repeat) paso(dir);
 });
 
+// ---------- pantalla de carga: hamburguesa pequeña, barra y porcentaje ----------
+const carga = $('carga'), cimg = $('cimg'), cbar = $('cbar');
+let llegando = false;
+ocupado = Infinity;                                            // sin scroll hasta que termine la carga
+function colocaCarga() {                                       // la imagen ya ocupa su sitio final; solo se ve encogida
+  if (!carga.isConnected) return;
+  const r = frameRect(0), h = r.w * 9 / 16, k = Math.min(H * .62 * 16 / 9, 640) / r.w;
+  Object.assign(cimg.style, { left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: h + 'px', visibility: 'visible' });
+  if (!llegando) cimg.style.transform = `translate(${W / 2 - .493 * r.w * k - r.x}px,${H * .64 - 22 - .87 * h * k - r.y}px) scale(${k})`;
+}
+colocaCarga(); addEventListener('resize', colocaCarga);
+function cargaHasta100() {                                     // el número sube sin saltos hacia el progreso real
+  let meta = 0, p = 0, antes = performance.now(), fin;
+  const lista = { meta: v => { meta = Math.max(meta, v); }, fin: new Promise(f => { fin = f; }) };
+  (function sube(t) {
+    const dt = Math.min(.1, Math.max(0, (t - antes) / 1000)); antes = t;
+    p = Math.min(meta, p + dt * 1.25);
+    const n = Math.floor(p * 100 + 1e-6);
+    cbar.querySelector('b').style.transform = `scaleX(${p})`; cbar.querySelector('span').textContent = n + ' %'; cbar.setAttribute('aria-valuenow', n);
+    if (p >= 1) return setTimeout(fin, 180);
+    if (carga.isConnected) requestAnimationFrame(sube);
+  })(antes);
+  return lista;
+}
+async function quitaCarga() {
+  const sale = { fill: 'forwards', easing: 'ease-out' };
+  if (!RM && lenis.scroll < 3) {                               // crece hasta su sitio exacto y el canvas toma el relevo
+    cbar.animate([{ opacity: 1 }, { opacity: 0 }], { ...sale, duration: 250 });
+    await cimg.decode().catch(() => {});
+    const desde = cimg.style.transform; llegando = true; cimg.style.transform = 'none';
+    await cimg.animate([{ transform: desde }, { transform: 'none' }], { duration: 950, easing: 'cubic-bezier(.65,0,.2,1)' }).finished;
+    bitmap('A', Math.round(INTRO_INI * FPS)); await espera(60);
+    carga.animate([{ opacity: 1 }, { opacity: 0 }], { ...sale, duration: 220 }).finished.then(() => carga.remove());
+  } else {                                                     // recarga a media página o movimiento reducido: solo se desvanece
+    await carga.animate([{ opacity: 1 }, { opacity: 0 }], { ...sale, duration: RM ? 1 : 300 }).finished; carga.remove();
+  }
+  ocupado = performance.now();
+}
+
 // ---------- boot ----------
 window.__exact = () => exact;   // recorder: the frame drawn is the exact one asked for
 window.__state = () => ({ s: clamp(lenis.scroll / (H * (MOB ? 5.2 : 6))), introDone, A: clips.A.n, B: clips.B.n, C: clips.C.n, done: [clips.A.done, clips.B.done, clips.C.done] });
@@ -917,12 +978,17 @@ window.__lenis = lenis;
   plate.src = PLATE;
   const img = new Image(); img.src = STILL;
   img.decode().then(() => { stillImg = img; }).catch(() => {});
-  await document.fonts.ready;
+  await Promise.race([document.fonts.ready, espera(3000)]);
+  const lista = cargaHasta100();
+  let ultimo = performance.now(), vivo;
+  const parado = new Promise(f => { vivo = setInterval(() => { if (performance.now() - ultimo > 15000) f(); }, 500); });   // 15 s sin recibir nada: se sigue sin vídeo
+  try { await Promise.race([loadClip('A', 106, p => { ultimo = performance.now(); lista.meta(p); }), parado]); } catch (e) { console.warn(e); }
+  clearInterval(vivo);
+  if (clips.A.n) await lista.fin;
+  await quitaCarga();
   const rv = [...document.querySelectorAll('.reveal')];
-  if (!RM) rv.forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 1000, delay: 150 + i * 80, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'forwards' }));
+  if (!RM) rv.forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 1000, delay: i * 80, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'forwards' }));
   setTimeout(() => rv.forEach(el => el.style.opacity = 1), 2600);   // failsafe
-  const fail = new Promise(r => setTimeout(r, 15000));
-  await Promise.race([loadClip('A', 106), fail]);
   introStart = performance.now();
   if (!clips.A.n) introDone = true;
   loadClip('B'); loadClip('C');
